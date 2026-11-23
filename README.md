@@ -56,6 +56,9 @@ Live results ticker and sticky nav, hero with a live duel scoreboard, stats bar,
 
 ## Deployment
 
-- **Vercel:** zero config. Vercel detects Vite, runs `npm run build` and serves `dist/`.
-  From this folder: `npx vercel --prod`.
-- **GitHub Pages:** `.github/workflows/deploy.yml` builds with `BASE_PATH=/<repo-name>/` on every push to `main`.
+Live at **https://pitchiq-eta-drab.vercel.app** (Vercel). No config needed: Vercel detects Vite, runs
+`npm run build` and serves `dist/`. To publish changes, run from this folder:
+
+```bash
+npx vercel --prod
+```
