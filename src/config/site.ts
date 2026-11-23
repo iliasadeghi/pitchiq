@@ -1,29 +1,27 @@
 /** Single place to rebrand the site: name, copy, navigation and CTA labels. */
 export const site = {
   name: 'PitchIQ',
-  tagline: 'Know the game inside out.',
+  tagline: 'Prove your ball knowledge.',
   description:
-    'Learn soccer rules, tactics, history, players and competitions through bite-sized lessons, daily quizzes and stats explainers.',
-  social: 'Join 50,000+ fans',
+    'The competitive soccer quiz app. Duel fans head-to-head on players, teams, cups and legendary matches.',
+  livePlayers: 12483,
   cta: {
-    nav: 'Get started',
-    primary: 'Start learning free',
-    secondary: 'See how it works',
-    waitlist: 'Join the waitlist',
+    nav: 'Play now',
+    primary: 'Start a duel',
+    secondary: 'Challenge a friend',
+    waitlist: 'Get early access',
   },
   nav: [
-    { id: 'features', label: 'Features' },
-    { id: 'how-it-works', label: 'How it works' },
-    { id: 'topics', label: 'Topics' },
-    { id: 'pricing', label: 'Pricing' },
-    { id: 'faq', label: 'FAQ' },
+    { id: 'modes', label: 'Modes' },
+    { id: 'play', label: 'Play' },
+    { id: 'leaderboard', label: 'Leaderboard' },
+    { id: 'ranks', label: 'Ranks' },
+    { id: 'cup', label: 'Weekly Cup' },
   ],
   footer: [
-    { title: 'Product', links: ['Features', 'Topics', 'Pricing', 'Roadmap'] },
+    { title: 'Play', links: ['Duels', 'Daily Kickoff', 'Weekly Cup', 'Club Leagues'] },
     { title: 'Company', links: ['About', 'Careers', 'Press', 'Contact'] },
-    { title: 'Resources', links: ['Blog', 'Help centre', 'Community', 'Privacy'] },
+    { title: 'Support', links: ['Help centre', 'Fair play', 'Privacy', 'Terms'] },
   ],
   socials: ['X', 'Instagram', 'YouTube', 'Discord'],
 } as const;
-
-export type NavItem = (typeof site.nav)[number];

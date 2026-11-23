@@ -3,36 +3,39 @@ import { cn } from '../../lib/cn';
 interface ToggleProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
-  /** Accessible name for the switch. */
+  /** Visible label, also the switch's accessible name. */
   label: string;
   className?: string;
 }
 
-/** Accessible on/off switch (role="switch"). The visual labels live next to it in the parent. */
+/** Accessible on/off switch (role="switch") with its label inside the hit area. */
 export function Toggle({ checked, onChange, label, className }: ToggleProps) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={checked}
-      aria-label={label}
       onClick={() => onChange(!checked)}
-      className={cn('relative inline-flex h-11 w-16 shrink-0 items-center rounded-full', className)}
+      className={cn(
+        'inline-flex min-h-11 items-center gap-3 rounded-lg text-sm font-semibold',
+        className,
+      )}
     >
       <span
         aria-hidden="true"
         className={cn(
-          'absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-full border border-line/25 transition-colors',
-          checked ? 'bg-accent' : 'bg-ink/15',
+          'relative h-7 w-12 shrink-0 rounded-full border transition-colors',
+          checked ? 'border-volt bg-volt' : 'border-line/25 bg-white/10',
         )}
-      />
-      <span
-        aria-hidden="true"
-        className={cn(
-          'absolute top-1/2 size-6 -translate-y-1/2 rounded-full bg-white shadow transition-all duration-200',
-          checked ? 'left-[calc(100%-1.75rem)]' : 'left-1',
-        )}
-      />
+      >
+        <span
+          className={cn(
+            'absolute top-1/2 size-5 -translate-y-1/2 rounded-full shadow transition-all duration-200',
+            checked ? 'left-[calc(100%-1.4rem)] bg-volt-ink' : 'left-1 bg-white',
+          )}
+        />
+      </span>
+      {label}
     </button>
   );
 }

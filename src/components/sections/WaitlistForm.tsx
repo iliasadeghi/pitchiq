@@ -34,9 +34,9 @@ export function WaitlistForm() {
     return (
       <div
         role="status"
-        className="mx-auto flex max-w-md items-start gap-3 rounded-2xl bg-white/10 p-5 text-left"
+        className="mx-auto flex max-w-md items-start gap-3 rounded-2xl border border-volt/40 bg-black/40 p-5 text-left"
       >
-        <CircleCheck className="mt-0.5 size-6 shrink-0 text-accent" aria-hidden="true" />
+        <CircleCheck className="mt-0.5 size-6 shrink-0 text-volt" aria-hidden="true" />
         <div>
           <p className="font-semibold">{message}</p>
           <p className="mt-1 text-sm text-white/75">
@@ -72,7 +72,7 @@ export function WaitlistForm() {
             if (fieldError) setFieldError(validateEmail(e.target.value));
             if (status === 'error') setStatus('idle');
           }}
-          className="min-h-12 w-full rounded-xl border border-white/25 bg-white/10 px-4 text-white placeholder:text-white/60 disabled:opacity-60"
+          className="min-h-14 w-full rounded-lg border border-white/25 bg-black/40 px-4 text-white placeholder:text-white/60 disabled:opacity-60"
         />
         <Button type="submit" size="lg" disabled={loading} aria-busy={loading} className="shrink-0">
           {loading ? (
@@ -85,14 +85,14 @@ export function WaitlistForm() {
         </Button>
       </div>
       {fieldError && (
-        <p id={errorId} className="mt-2 flex items-start gap-2 text-sm font-medium text-amber">
+        <p id={errorId} className="mt-2 flex items-start gap-2 text-sm font-medium text-gold">
           <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           {fieldError}
         </p>
       )}
       <div aria-live="polite">
         {status === 'error' && (
-          <p role="alert" className="mt-2 flex items-start gap-2 text-sm font-medium text-amber">
+          <p role="alert" className="mt-2 flex items-start gap-2 text-sm font-medium text-gold">
             <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             {message}
           </p>

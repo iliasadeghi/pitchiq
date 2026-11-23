@@ -1,12 +1,17 @@
-# PitchIQ landing page
+# PitchIQ: competitive soccer quiz app (landing page)
 
-A frontend-only landing page for **PitchIQ**, a (placeholder) soccer knowledge app. All content is static mock data;
-forms are simulated in the browser and nothing is sent anywhere. No backend, API, database or auth.
+A frontend-only landing page for **PitchIQ**, a (placeholder) app where fans duel each other on their ball
+knowledge: players, teams, cups and legendary matches. It includes a **playable head-to-head duel** against a
+simulated rival, a leaderboard, ranked divisions, badges and a Weekly Cup countdown.
+
+All data is static and fictional (players, results, leaderboards). Forms are simulated in the browser; nothing
+is sent anywhere. No backend, API, database or auth.
 
 ## Tech stack
 
-React 18, Vite, TypeScript (strict), Tailwind CSS 3, Framer Motion, lucide-react, `@fontsource` (Space Grotesk and
-Inter, self-hosted, no CDN). ESLint (with jsx-a11y) and Prettier.
+React 18, Vite, TypeScript (strict), Tailwind CSS 3, Framer Motion, lucide-react. Fonts are self-hosted via
+`@fontsource` (Barlow Condensed for the sporty display type, Inter for body text). ESLint (with jsx-a11y) and
+Prettier.
 
 ## Setup
 
@@ -21,40 +26,33 @@ npm run lint
 npm run format
 ```
 
+## Page structure
+
+Live results ticker and sticky nav, hero with a live duel scoreboard, stats bar, game modes (photo bento grid),
+**Play** (the interactive duel), leaderboard (Global / This week / Friends tabs), ranks and badges, Weekly Cup
+(countdown and last week's bracket), FAQ, early-access sign-up, footer.
+
+## The duel demo
+
+- Pick a category (Players, Teams, Cups, Legendary games or Mixed) and press **Find opponent**.
+- Five questions, 15 seconds each. Right answers score 100 plus up to 50 for speed; the rival is simulated
+  (about 65% accuracy, answering after 2.5 to 11.5 seconds). See `src/lib/duel.ts`.
+- Press 1 to 4 to answer from the keyboard. **Relaxed mode** turns the timer off.
+- Questions live in `src/data/questions.ts` (8 per category, each with a short fact shown after answering).
+
 ## Customizing
 
-- **Brand name, tagline, nav links, CTA text, footer links:** `src/config/site.ts`.
-  The page `<title>` and meta tags live in `index.html`.
-- **Colors:** design tokens are CSS variables in `src/styles/index.css` (`:root` for light, `.dark` for dark),
-  stored as space-separated RGB channels and mapped to Tailwind names in `tailwind.config.ts`
-  (`bg`, `surface`, `ink`, `muted`, `pitch`, `accent`, `amber`, ...). `accent` is a fill color (always paired with
-  `accent-ink` text); `accent-text` is the AA-safe variant for accent-colored text on the page background.
-- **Content:** edit the typed files in `src/data/` (`quiz`, `topics`, `features`, `testimonials`, `pricing`, `faq`,
-  `levels` which also holds the how-it-works steps and stats).
-- **Theme:** dark by default; first visit follows the system preference; the toggle persists to `localStorage`
-  (`pitchiq-theme`).
+- **Brand name, tagline, nav, CTA text, footer:** `src/config/site.ts`. Page title and meta tags: `index.html`.
+- **Colors:** CSS variables in `src/styles/index.css` (`--volt` for you / primary actions, `--blaze` for the
+  rival and live states, `--gold` for trophies), mapped to Tailwind names in `tailwind.config.ts`.
+- **Photos:** `src/data/images.ts` lists Unsplash photo ids. They are free to use under the
+  [Unsplash license](https://unsplash.com/license) and are served, resized, from Unsplash's image CDN. Swap an
+  id to change a photo. No photo shows identifiable players, club crests or league logos.
+- **Content:** game modes, leaderboard, ranks, Weekly Cup bracket and FAQ are in `src/data/`.
+- **Demo error state:** submit an email ending in `@fail.test` to see the sign-up error.
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, builds with `BASE_PATH=/<repo-name>/` and
-publishes `dist/` to GitHub Pages. To build for a sub-path locally: `BASE_PATH=/pitchiq/ npm run build`.
-
-## Demo behaviour
-
-- The waitlist form validates the email, shows a loading state and then success. To preview the error state, submit an
-  address ending in `@fail.test`. See `src/lib/submitWaitlist.ts`.
-- The quiz, topic filter, pricing toggle, FAQ accordion and mobile menu are all client-side only.
-
-## Structure
-
-```
-src/
-  config/site.ts          brand and navigation config
-  components/ui/          Button, Card, Badge, Section, Container, Accordion, Toggle, Reveal, Logo
-  components/layout/      Navbar, MobileMenu, ThemeToggle, Footer, BackToTop, SkipLink
-  components/sections/    page sections (below-the-fold ones are lazy-loaded)
-  components/illustrations/  inline SVG art (tactics board, ball, phone mockup)
-  data/  hooks/  lib/  styles/
-```
-
-All artwork is original inline SVG: no club crests, league logos or player photos.
+- **Vercel:** zero config. Vercel detects Vite, runs `npm run build` and serves `dist/`.
+  From this folder: `npx vercel --prod`.
+- **GitHub Pages:** `.github/workflows/deploy.yml` builds with `BASE_PATH=/<repo-name>/` on every push to `main`.

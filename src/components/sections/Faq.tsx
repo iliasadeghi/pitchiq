@@ -6,8 +6,8 @@ const items = faq.map((f) => ({ id: f.id, title: f.question, content: f.answer }
 
 export default function Faq() {
   return (
-    <Section id="faq" eyebrow="FAQ" title="Questions, answered">
-      <div className="mx-auto max-w-3xl">
+    <Section id="faq" kicker="FAQ" title="Before kick-off">
+      <div className="max-w-3xl">
         <Accordion items={items} />
       </div>
     </Section>
