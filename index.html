@@ -1,47 +1,38 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PitchIQ — Learn soccer rules, tactics &amp; history in bite-sized lessons</title>
+    <title>PitchIQ — Prove your ball knowledge. Duel fans worldwide.</title>
     <meta
       name="description"
-      content="PitchIQ turns matchday curiosity into real soccer knowledge. Bite-sized lessons, daily quizzes and stats explainers on rules, tactics, history, players and competitions."
+      content="PitchIQ is the competitive soccer quiz app. Duel fans head-to-head on players, teams, cups and legendary matches, climb the leaderboard and win the Weekly Cup."
     />
-    <meta name="theme-color" content="#06120c" />
+    <meta name="theme-color" content="#07090e" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PitchIQ" />
-    <meta property="og:title" content="PitchIQ — Know the game inside out" />
+    <meta property="og:title" content="PitchIQ — Prove your ball knowledge" />
     <meta
       property="og:description"
-      content="Bite-sized soccer lessons, daily quizzes and tactics explainers for fans who want to understand the game."
+      content="Head-to-head soccer trivia duels, daily challenges, ranked divisions and a Weekly Cup."
+    />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1679391029864-d46f366a456b?w=1200&h=630&fit=crop&q=70"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PitchIQ — Know the game inside out" />
+    <meta name="twitter:title" content="PitchIQ — Prove your ball knowledge" />
     <meta
       name="twitter:description"
-      content="Bite-sized soccer lessons, daily quizzes and tactics explainers for fans who want to understand the game."
+      content="Head-to-head soccer trivia duels, daily challenges, ranked divisions and a Weekly Cup."
     />
-
-    <script>
-      // Apply the saved (or system) theme before first paint to avoid a flash.
-      (function () {
-        try {
-          var saved = localStorage.getItem('pitchiq-theme');
-          var dark = saved
-            ? saved === 'dark'
-            : !window.matchMedia('(prefers-color-scheme: light)').matches;
-          document.documentElement.classList.toggle('dark', dark);
-          document
-            .querySelector('meta[name="theme-color"]')
-            .setAttribute('content', dark ? '#06120c' : '#f4f8f3');
-        } catch (e) {
-          /* storage unavailable: keep the dark default */
-        }
-      })();
-    </script>
+    <meta
+      name="twitter:image"
+      content="https://images.unsplash.com/photo-1679391029864-d46f366a456b?w=1200&h=630&fit=crop&q=70"
+    />
   </head>
   <body>
     <div id="root"></div>

@@ -1,70 +1,70 @@
 import { m } from 'framer-motion';
-import { ArrowRight, Play } from 'lucide-react';
+import { Swords } from 'lucide-react';
 import { site } from '../../config/site';
-import { Ball } from '../illustrations/Ball';
-import { PhoneMockup } from '../illustrations/PhoneMockup';
-import { Badge } from '../ui/Badge';
+import { categories } from '../../data/questions';
 import { ButtonLink } from '../ui/Button';
 import { Container } from '../ui/Container';
+import { Photo } from '../ui/Photo';
+import { ShareButton } from '../ui/ShareButton';
+import { HeroDuelCard } from './HeroDuelCard';
 
 export function Hero() {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative overflow-hidden pb-20 pt-10 sm:pt-16"
+      className="relative isolate -mt-[6.25rem] overflow-hidden pb-20 pt-40 sm:pb-28 lg:min-h-[100svh]"
     >
-      {/* Animated gradient glow and pitch-line grid; both decorative. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="pitch-pattern absolute inset-0" />
-        <div className="absolute -left-32 top-0 size-[28rem] animate-drift rounded-full bg-accent/20 blur-3xl" />
-        <div className="absolute -right-24 top-40 size-[24rem] animate-drift rounded-full bg-amber/15 blur-3xl [animation-delay:-6s]" />
+      {/* Stadium photo with dark gradient overlays so text stays readable (AA contrast). */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Photo photo="stadiumNight" alt="" priority sizes="100vw" widths={[800, 1400, 2000]} />
+        <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/85 to-bg/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/60" />
+        <div className="stripes absolute inset-0 opacity-60" />
+        <div className="absolute -left-40 bottom-0 size-[36rem] rounded-full bg-volt/15 blur-[120px]" />
       </div>
 
-      <Container className="grid items-center gap-14 lg:grid-cols-2">
-        <div>
-          <Badge>New: tactics board is live</Badge>
-          <h1 id="hero-title" className="mt-5 text-4xl font-bold leading-[1.05] sm:text-6xl">
-            Know the game <span className="text-gradient">inside out.</span>
+      <Container className="grid items-center gap-16 lg:grid-cols-[1.15fr_1fr]">
+        <div className="min-w-0">
+          <p className="inline-flex items-center gap-2 rounded-full border border-line/15 bg-black/40 px-4 py-2 text-sm font-semibold backdrop-blur">
+            <span aria-hidden="true" className="size-2.5 animate-pulse-dot rounded-full bg-blaze" />
+            {site.livePlayers.toLocaleString('en-US')} fans duelling right now
+          </p>
+          <h1
+            id="hero-title"
+            className="display mt-6 text-[3.6rem] sm:text-8xl lg:text-[6.5rem] xl:text-[7.75rem]"
+          >
+            Prove your <span className="block text-volt">ball knowledge.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-muted">
-            Learn the rules, tactics, history and stats behind soccer in bite-sized lessons and
-            daily quizzes. Watch matches with a sharper eye.
+          <p className="mt-6 max-w-xl text-lg text-ink/85 sm:text-xl">
+            Go head-to-head with fans worldwide on players, teams, cups and legendary matches. Climb
+            the divisions, win the Weekly Cup, and settle every pub argument for good.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#waitlist" size="lg">
-              {site.cta.primary} <ArrowRight className="size-5" aria-hidden="true" />
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="#play" size="lg">
+              <Swords className="size-5" aria-hidden="true" />
+              {site.cta.primary}
             </ButtonLink>
-            <ButtonLink href="#how-it-works" variant="secondary" size="lg">
-              <Play className="size-5" aria-hidden="true" /> {site.cta.secondary}
-            </ButtonLink>
+            <ShareButton />
           </div>
-          <p className="mt-6 flex items-center gap-3 text-sm text-muted">
-            <span aria-hidden="true" className="flex -space-x-2">
-              {['A', 'M', 'J', 'P'].map((l) => (
-                <span
-                  key={l}
-                  className="inline-flex size-8 items-center justify-center rounded-full border-2 border-bg bg-pitch text-xs font-bold text-white"
-                >
-                  {l}
-                </span>
-              ))}
-            </span>
-            {site.social} learning every day
-          </p>
+          <ul className="mt-9 flex flex-wrap gap-x-5 gap-y-2 font-display text-lg font-bold uppercase tracking-wider text-muted">
+            {categories.map((c) => (
+              <li key={c} className="flex items-center gap-2">
+                <span aria-hidden="true" className="h-3 w-1 -skew-x-12 bg-volt" />
+                {c}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="relative">
-          <m.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <PhoneMockup />
-          </m.div>
-          <Ball className="absolute -left-2 top-6 size-14 animate-float sm:left-6" />
-          <Ball className="absolute bottom-10 right-0 size-10 animate-float [animation-delay:-3s] sm:right-8" />
-        </div>
+        <m.div
+          className="min-w-0"
+          initial={{ opacity: 0, y: 40, rotate: 2 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <HeroDuelCard />
+        </m.div>
       </Container>
     </section>
   );

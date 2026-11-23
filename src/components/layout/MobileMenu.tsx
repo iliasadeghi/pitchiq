@@ -1,5 +1,5 @@
 import { AnimatePresence, m } from 'framer-motion';
-import { X } from 'lucide-react';
+import { X, Zap } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { site } from '../../config/site';
 import { cn } from '../../lib/cn';
@@ -35,10 +35,10 @@ export function MobileMenu({ open, active, onClose }: MobileMenuProps) {
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[60] md:hidden">
+        <div className="fixed inset-0 z-[60] lg:hidden">
           <m.div
             aria-hidden="true"
-            className="absolute inset-0 bg-black/60"
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -49,7 +49,7 @@ export function MobileMenu({ open, active, onClose }: MobileMenuProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="absolute right-0 top-0 flex h-full w-[min(20rem,85vw)] flex-col bg-bg p-5 shadow-card"
+            className="stripes absolute right-0 top-0 flex h-full w-[min(22rem,88vw)] flex-col border-l border-line/10 bg-surface p-5"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -62,31 +62,35 @@ export function MobileMenu({ open, active, onClose }: MobileMenuProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="inline-flex size-11 items-center justify-center rounded-xl border border-line/20"
+                className="inline-flex size-11 items-center justify-center rounded-lg border border-line/20"
               >
                 <X className="size-5" aria-hidden="true" />
               </button>
             </div>
-            <nav aria-label="Mobile" className="mt-8 flex-1">
+            <nav aria-label="Mobile" className="mt-10 flex-1">
               <ul className="flex flex-col gap-1">
-                {site.nav.map((item) => (
+                {site.nav.map((item, i) => (
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
                       onClick={onClose}
                       aria-current={active === item.id ? 'location' : undefined}
                       className={cn(
-                        'flex min-h-12 items-center rounded-xl px-3 text-lg font-medium hover:bg-ink/10',
-                        active === item.id && 'bg-accent-text/15 text-accent-text',
+                        'display flex min-h-14 items-center gap-4 rounded-lg px-3 text-4xl hover:bg-white/5',
+                        active === item.id && 'text-volt',
                       )}
                     >
+                      <span aria-hidden="true" className="w-8 text-lg text-muted">
+                        0{i + 1}
+                      </span>
                       {item.label}
                     </a>
                   </li>
                 ))}
               </ul>
             </nav>
-            <ButtonLink href="#waitlist" onClick={onClose} size="lg" className="w-full">
+            <ButtonLink href="#play" onClick={onClose} size="lg" className="w-full">
+              <Zap className="size-5" aria-hidden="true" />
               {site.cta.nav}
             </ButtonLink>
           </m.div>

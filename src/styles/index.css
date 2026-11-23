@@ -1,47 +1,34 @@
-@import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/inter';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800.css';
+@import '@fontsource/barlow-condensed/800-italic.css';
+@import '@fontsource/barlow-condensed/900-italic.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens: space-separated RGB channels so Tailwind opacity modifiers work. */
+/* Design tokens (matchday-at-night palette): space-separated RGB so Tailwind opacity works. */
 :root {
-  --bg: 244 248 243;
-  --surface: 255 255 255;
-  --ink: 8 24 16;
-  --muted: 72 94 82;
-  --line: 8 24 16;
-  --pitch: 10 74 44;
-  --accent: 182 255 59; /* fill only: always paired with --accent-ink text */
-  --accent-ink: 6 24 12;
-  --accent-text: 16 106 52; /* accent when used as text on the page background */
-  --amber: 255 176 32;
-  --amber-text: 146 78 0;
-}
-
-.dark {
-  --bg: 6 18 12;
-  --surface: 14 34 24;
-  --ink: 236 246 238;
-  --muted: 160 184 168;
+  --bg: 7 9 14;
+  --surface: 16 20 30;
+  --raised: 26 31 45;
+  --ink: 245 247 250;
+  --muted: 160 169 187;
   --line: 255 255 255;
-  --pitch: 10 74 44;
-  --accent: 182 255 59;
-  --accent-ink: 6 24 12;
-  --accent-text: 182 255 59;
-  --amber: 255 176 32;
-  --amber-text: 255 190 74;
+  --volt: 198 255 0; /* "you" / primary action */
+  --volt-ink: 10 12 4;
+  --blaze: 255 84 51; /* rival / live */
+  --gold: 255 196 0; /* ranks, trophies */
+  --sky: 86 196 255;
+  color-scheme: dark;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem; /* clears the sticky navbar for anchor jumps */
-    color-scheme: light;
-  }
-  html.dark {
-    color-scheme: dark;
+    scroll-padding-top: 7rem; /* clears ticker + sticky navbar for anchor jumps */
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -54,51 +41,41 @@
   }
   h1,
   h2,
-  h3,
-  h4 {
-    @apply font-display tracking-tight;
+  h3 {
+    @apply font-display font-extrabold uppercase leading-[0.95];
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-accent-text ring-offset-2 ring-offset-bg;
+    @apply outline-none ring-2 ring-volt ring-offset-2 ring-offset-bg;
   }
 }
 
 @layer components {
   .glass {
-    @apply border border-line/15 bg-surface/70 shadow-card backdrop-blur-md;
+    @apply border border-line/10 bg-surface/70 shadow-card backdrop-blur-xl;
   }
-  /* Faint pitch-line grid used behind hero and banner sections. */
-  .pitch-pattern {
-    background-image:
-      linear-gradient(rgb(var(--ink) / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(var(--ink) / 0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  /* Heavy slanted condensed type used for big sporty headlines and numbers. */
+  .display {
+    @apply font-display font-black uppercase italic tracking-tight;
   }
-  .text-gradient {
-    @apply bg-gradient-to-r from-accent-text to-amber-text bg-clip-text text-transparent;
+  /* Diagonal broadcast-style stripes. */
+  .stripes {
+    background-image: repeating-linear-gradient(
+      -55deg,
+      rgb(var(--line) / 0.05) 0 2px,
+      transparent 2px 14px
+    );
   }
-}
-
-/* Theme switch: the new theme is revealed as an expanding circle (animated in useTheme). */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-old(root) {
-  z-index: 1;
-}
-::view-transition-new(root) {
-  z-index: 2;
+  .text-outline {
+    -webkit-text-stroke: 1.5px rgb(var(--ink) / 0.5);
+    color: transparent;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
 }

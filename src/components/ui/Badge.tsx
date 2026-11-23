@@ -1,17 +1,18 @@
 import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 
-type Tone = 'accent' | 'amber' | 'neutral';
+type Tone = 'volt' | 'blaze' | 'gold' | 'neutral';
 
 const tones: Record<Tone, string> = {
-  accent: 'bg-accent-text/15 text-accent-text',
-  amber: 'bg-amber/20 text-amber-text',
-  neutral: 'bg-ink/10 text-muted',
+  volt: 'bg-volt/15 text-volt ring-volt/30',
+  blaze: 'bg-blaze/15 text-blaze ring-blaze/30',
+  gold: 'bg-gold/15 text-gold ring-gold/30',
+  neutral: 'bg-white/10 text-ink ring-white/15',
 };
 
 export function Badge({
   children,
-  tone = 'accent',
+  tone = 'volt',
   className,
 }: {
   children: ReactNode;
@@ -21,7 +22,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold',
+        'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-display text-sm font-bold uppercase tracking-wider ring-1 ring-inset',
         tones[tone],
         className,
       )}

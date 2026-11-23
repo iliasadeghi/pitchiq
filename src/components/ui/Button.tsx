@@ -5,18 +5,18 @@ type Variant = 'primary' | 'secondary' | 'ghost';
 type Size = 'md' | 'lg';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60';
+  'inline-flex items-center justify-center gap-2 rounded-lg font-display font-extrabold uppercase italic tracking-wide transition duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-ink shadow-glow hover:brightness-110',
+  primary: 'bg-volt text-volt-ink shadow-volt hover:-translate-y-0.5 hover:brightness-110',
   secondary:
-    'border border-line/25 bg-surface/60 text-ink hover:border-accent-text hover:bg-surface',
-  ghost: 'text-ink hover:bg-ink/10',
+    'border border-line/25 bg-white/5 text-ink backdrop-blur hover:border-volt hover:text-volt',
+  ghost: 'text-ink hover:bg-white/10',
 };
 
 const sizes: Record<Size, string> = {
-  md: 'min-h-11 px-5 text-sm',
-  lg: 'min-h-12 px-7 text-base',
+  md: 'min-h-11 px-5 text-base',
+  lg: 'min-h-14 px-8 text-xl',
 };
 
 interface StyleProps {

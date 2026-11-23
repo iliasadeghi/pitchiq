@@ -13,15 +13,15 @@ const socialIcons = {
 
 export function Footer() {
   return (
-    <footer className="border-t border-line/15 bg-surface/40 py-14">
+    <footer className="relative overflow-hidden border-t border-line/10 bg-surface/60 pt-16">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_2fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm text-muted">
               {site.tagline} {site.description}
             </p>
-            <ul className="mt-5 flex gap-2">
+            <ul className="mt-6 flex gap-2">
               {site.socials.map((name) => {
                 const Icon = socialIcons[name];
                 return (
@@ -29,7 +29,7 @@ export function Footer() {
                     <a
                       href="#top"
                       aria-label={`${name} (placeholder)`}
-                      className="inline-flex size-11 items-center justify-center rounded-xl border border-line/20 transition hover:border-accent-text hover:text-accent-text"
+                      className="inline-flex size-11 items-center justify-center rounded-lg border border-line/15 transition hover:border-volt hover:text-volt"
                     >
                       <Icon className="size-5" aria-hidden="true" />
                     </a>
@@ -41,10 +41,10 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {site.footer.map((col) => (
               <nav key={col.title} aria-label={col.title}>
-                <h2 className="font-display text-sm font-semibold uppercase tracking-wider">
+                <h2 className="font-display text-lg font-bold uppercase tracking-widest text-volt">
                   {col.title}
                 </h2>
-                <ul className="mt-4 space-y-1">
+                <ul className="mt-3">
                   {col.links.map((link) => (
                     <li key={link}>
                       <a
@@ -60,20 +60,27 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-4 border-t border-line/15 pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-line/10 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name}. Independent and not affiliated with any club
-            or league.
+            © {new Date().getFullYear()} {site.name}. Independent fan product, not affiliated with
+            any club, league or federation. Players and results shown are fictional. Photos:{' '}
+            <a href="https://unsplash.com" className="underline hover:text-ink">
+              Unsplash
+            </a>
+            .
           </p>
-          <button
-            type="button"
-            className="inline-flex min-h-11 items-center gap-2 self-start rounded-lg border border-line/20 px-3 hover:text-ink"
-          >
+          <p className="inline-flex shrink-0 items-center gap-2">
             <Globe className="size-4" aria-hidden="true" />
             English · Global
-          </button>
+          </p>
         </div>
       </Container>
+      <p
+        aria-hidden="true"
+        className="display text-outline pointer-events-none -mb-6 select-none whitespace-nowrap text-center text-[22vw] leading-none opacity-40"
+      >
+        {site.name}
+      </p>
     </footer>
   );
 }
