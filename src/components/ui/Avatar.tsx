@@ -1,11 +1,6 @@
 import { cn } from '../../lib/cn';
 
-const palette = [
-  'bg-volt text-volt-ink',
-  'bg-blaze text-white',
-  'bg-sky text-bg',
-  'bg-gold text-bg',
-];
+const palette = ['bg-volt text-volt-ink', 'bg-blaze text-bg', 'bg-sky text-bg', 'bg-gold text-bg'];
 
 /** Initials avatar whose color is derived from the name, so it is stable across renders. */
 export function Avatar({ name, className }: { name: string; className?: string }) {

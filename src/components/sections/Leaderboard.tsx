@@ -8,13 +8,13 @@ import { Badge } from '../ui/Badge';
 import { Reveal } from '../ui/Reveal';
 import { Section } from '../ui/Section';
 
-const podium = ['text-gold', 'text-ink', 'text-[#e8a06a]'];
+const podium = ['text-gold', 'text-ink', 'text-[#9a4f1f] dark:text-[#e8a06a]'];
 
 function Row({ player, rank, isYou }: { player: Player; rank: number; isYou?: boolean }) {
   // Weekly points are not ratings, so only show a division for rating-based boards.
   const division = player.rating >= 1000 ? divisionFor(player.rating).name : null;
   return (
-    <tr className={cn('border-t border-line/10', isYou ? 'bg-volt/10' : 'hover:bg-white/5')}>
+    <tr className={cn('border-t border-line/10', isYou ? 'bg-volt/10' : 'hover:bg-ink/5')}>
       <td
         className={cn('display w-14 py-3 pl-4 text-3xl sm:pl-6', podium[rank - 1] ?? 'text-muted')}
       >
@@ -86,7 +86,7 @@ export default function Leaderboard() {
           <div
             role="tablist"
             aria-label="Leaderboard"
-            className="flex gap-1 border-b border-line/10 bg-black/30 p-2"
+            className="flex gap-1 border-b border-line/10 bg-bg/50 p-2"
           >
             {boards.map((b, i) => (
               <button

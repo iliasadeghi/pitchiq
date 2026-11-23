@@ -4,6 +4,7 @@ import type { Config } from 'tailwindcss';
 const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
@@ -27,7 +28,7 @@ export default {
       boxShadow: {
         volt: '0 0 0 1px rgb(var(--volt) / 0.4), 0 12px 40px -12px rgb(var(--volt) / 0.55)',
         blaze: '0 0 0 1px rgb(var(--blaze) / 0.4), 0 12px 40px -12px rgb(var(--blaze) / 0.55)',
-        card: '0 20px 50px -20px rgb(0 0 0 / 0.8)',
+        card: 'var(--card-shadow)',
       },
       keyframes: {
         marquee: { to: { transform: 'translateX(-50%)' } },

@@ -22,7 +22,7 @@ function Match({ fixture }: { fixture: Fixture }) {
     </div>
   );
   return (
-    <div className="divide-y divide-line/10 overflow-hidden rounded-lg border border-line/10 bg-black/50 backdrop-blur">
+    <div className="divide-y divide-line/10 overflow-hidden rounded-lg border border-line/10 bg-bg/70 backdrop-blur">
       {side(fixture.home, fixture.homeScore, homeWon)}
       {side(fixture.away, fixture.awayScore, !homeWon)}
     </div>

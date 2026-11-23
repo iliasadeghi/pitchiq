@@ -76,7 +76,7 @@ export function MobileMenu({ open, active, onClose }: MobileMenuProps) {
                       onClick={onClose}
                       aria-current={active === item.id ? 'location' : undefined}
                       className={cn(
-                        'display flex min-h-14 items-center gap-4 rounded-lg px-3 text-4xl hover:bg-white/5',
+                        'display flex min-h-14 items-center gap-4 rounded-lg px-3 text-4xl hover:bg-ink/5',
                         active === item.id && 'text-volt',
                       )}
                     >

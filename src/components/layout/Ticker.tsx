@@ -14,9 +14,9 @@ export function Ticker() {
   ));
 
   return (
-    <div className="flex h-9 items-center border-b border-line/10 bg-black text-xs font-medium text-muted">
-      <p className="flex h-full shrink-0 items-center gap-2 bg-blaze px-3 font-display text-sm font-extrabold uppercase italic tracking-wider text-white">
-        <span aria-hidden="true" className="size-2 animate-pulse-dot rounded-full bg-white" />
+    <div className="dark-zone flex h-9 items-center border-b border-line/10 bg-black text-xs font-medium text-muted">
+      <p className="flex h-full shrink-0 items-center gap-2 bg-blaze px-3 font-display text-sm font-extrabold uppercase italic tracking-wider text-bg">
+        <span aria-hidden="true" className="size-2 animate-pulse-dot rounded-full bg-bg" />
         Live
       </p>
       <div className="relative flex-1 overflow-hidden">

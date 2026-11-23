@@ -44,7 +44,10 @@ Live results ticker and sticky nav, hero with a live duel scoreboard, stats bar,
 
 - **Brand name, tagline, nav, CTA text, footer:** `src/config/site.ts`. Page title and meta tags: `index.html`.
 - **Colors:** CSS variables in `src/styles/index.css` (`--volt` for you / primary actions, `--blaze` for the
-  rival and live states, `--gold` for trophies), mapped to Tailwind names in `tailwind.config.ts`.
+  rival and live states, `--gold` for trophies), mapped to Tailwind names in `tailwind.config.ts`. `:root`
+  holds the light palette and `.dark` the dark one; `.dark-zone` keeps photo-backed areas dark in both.
+- **Theme:** dark by default, or light if the system prefers it on a first visit. The navbar toggle reveals
+  the new theme as an expanding circle and remembers the choice in `localStorage` (`pitchiq-theme`).
 - **Photos:** `src/data/images.ts` lists Unsplash photo ids. They are free to use under the
   [Unsplash license](https://unsplash.com/license) and are served, resized, from Unsplash's image CDN. Swap an
   id to change a photo. No photo shows identifiable players, club crests or league logos.
