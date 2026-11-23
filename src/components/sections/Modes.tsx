@@ -42,7 +42,7 @@ export default function Modes() {
           return (
             <li key={mode.id} className={cn(mode.featured && 'sm:col-span-2 sm:row-span-2')}>
               <Reveal delay={(i % 4) * 0.06} className="h-full">
-                <article className="group relative isolate flex h-full flex-col justify-end overflow-hidden rounded-2xl border border-line/10 p-6 transition duration-300 hover:-translate-y-1 hover:border-volt/60">
+                <article className="dark-zone group relative isolate flex h-full flex-col justify-end overflow-hidden rounded-2xl border border-line/10 p-6 transition duration-300 hover:-translate-y-1 hover:border-volt/60">
                   <Photo
                     photo={mode.photo}
                     alt=""

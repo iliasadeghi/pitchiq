@@ -8,11 +8,17 @@ import { ButtonLink } from '../ui/Button';
 import { Container } from '../ui/Container';
 import { Logo } from '../ui/Logo';
 import { MobileMenu } from './MobileMenu';
+import { ThemeToggle } from './ThemeToggle';
 import { Ticker } from './Ticker';
 
 const NAV_IDS = site.nav.map((item) => item.id);
 
-export function Navbar() {
+interface NavbarProps {
+  theme: 'light' | 'dark';
+  onToggleTheme: (origin: { x: number; y: number }) => void;
+}
+
+export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const scrolled = useScrolled(8);
   const active = useActiveSection(NAV_IDS);
   const [open, setOpen] = useState(false);
@@ -55,6 +61,7 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             <ButtonLink href="#play" className="hidden sm:inline-flex">
               <Zap className="size-4" aria-hidden="true" />
               {site.cta.nav}

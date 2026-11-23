@@ -48,7 +48,7 @@ export function DuelLobby({ pick, onPick, relaxed, onRelaxed, onStart }: DuelLob
               aria-pressed={selected}
               onClick={() => onPick(p)}
               className={cn(
-                'group relative isolate flex h-32 flex-col justify-end overflow-hidden rounded-xl border-2 p-3 text-left transition first:col-span-2 sm:first:col-span-1',
+                'dark-zone group relative isolate flex h-32 flex-col justify-end overflow-hidden rounded-xl border-2 p-3 text-left transition first:col-span-2 sm:first:col-span-1',
                 selected ? 'border-volt shadow-volt' : 'border-transparent hover:border-line/40',
               )}
             >

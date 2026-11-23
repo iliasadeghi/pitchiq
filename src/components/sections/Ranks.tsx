@@ -65,7 +65,7 @@ export default function Ranks() {
               const fill = i < currentIndex ? 1 : i === currentIndex ? progress : 0;
               return (
                 <li key={d.id}>
-                  <div className="relative h-3 -skew-x-12 overflow-hidden rounded-sm bg-white/10 sm:h-4">
+                  <div className="relative h-3 -skew-x-12 overflow-hidden rounded-sm bg-ink/10 sm:h-4">
                     <div
                       className={cn(
                         'absolute inset-y-0 left-0',
@@ -103,13 +103,13 @@ export default function Ranks() {
                     'flex h-full flex-col items-center rounded-2xl border p-5 text-center transition',
                     a.unlocked
                       ? 'border-gold/40 bg-gradient-to-b from-gold/15 to-transparent hover:-translate-y-1'
-                      : 'border-line/10 bg-white/[0.03]',
+                      : 'border-line/10 bg-ink/[0.03]',
                   )}
                 >
                   <span
                     className={cn(
                       'relative inline-flex size-16 rotate-45 items-center justify-center rounded-xl',
-                      a.unlocked ? 'bg-gold text-bg shadow-card' : 'bg-white/10 text-muted',
+                      a.unlocked ? 'bg-gold text-bg shadow-card' : 'bg-ink/10 text-muted',
                     )}
                   >
                     <Icon className="size-7 -rotate-45" aria-hidden="true" />

@@ -240,7 +240,7 @@ export default function Duel() {
                       className={cn(
                         'flex min-h-16 w-full items-center gap-4 rounded-xl border-2 px-4 py-3 text-left text-lg font-semibold transition disabled:cursor-default',
                         !revealed &&
-                          'border-line/15 bg-white/5 hover:-translate-y-0.5 hover:border-volt hover:bg-volt/10',
+                          'border-line/15 bg-ink/5 hover:-translate-y-0.5 hover:border-volt hover:bg-volt/10',
                         revealed && isAnswer && 'border-volt bg-volt/15',
                         revealed && !isAnswer && isYours && 'border-blaze bg-blaze/15',
                         revealed && !isAnswer && !isYours && 'border-line/10 opacity-50',
@@ -248,7 +248,7 @@ export default function Duel() {
                     >
                       <span
                         aria-hidden="true"
-                        className="display inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-xl"
+                        className="display inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink/10 text-xl"
                       >
                         {i + 1}
                       </span>
@@ -271,14 +271,14 @@ export default function Duel() {
                     aria-hidden="true"
                     className={cn(
                       'size-2 rounded-full',
-                      rivalAnswered ? 'animate-pulse-dot bg-blaze' : 'bg-white/30',
+                      rivalAnswered ? 'animate-pulse-dot bg-blaze' : 'bg-ink/30',
                     )}
                   />
                   {rivalAnswered ? `${rival.name} has answered!` : `${rival.name} is thinking…`}
                 </p>
               )}
               {phase === 'reveal' && last && (
-                <div className="flex flex-col gap-4 rounded-xl border border-line/10 bg-black/30 p-4 sm:flex-row sm:items-center">
+                <div className="flex flex-col gap-4 rounded-xl border border-line/10 bg-bg/50 p-4 sm:flex-row sm:items-center">
                   <div className="flex-1">
                     <p className="display text-2xl">
                       {last.yourChoice === null
@@ -323,7 +323,7 @@ function Tag({ tone, children }: { tone: 'volt' | 'blaze'; children: string }) {
     <span
       className={cn(
         'rounded-md px-2 py-0.5 font-display text-sm font-extrabold uppercase italic',
-        tone === 'volt' ? 'bg-volt text-volt-ink' : 'bg-blaze text-white',
+        tone === 'volt' ? 'bg-volt text-volt-ink' : 'bg-blaze text-bg',
       )}
     >
       {children}
@@ -387,20 +387,14 @@ function Scoreboard({
           key={i}
           className={cn(
             'h-1.5 w-5 -skew-x-12 rounded-sm',
-            !r
-              ? 'bg-white/15'
-              : r[who] > 0
-                ? who === 'you'
-                  ? 'bg-volt'
-                  : 'bg-blaze'
-                : 'bg-white/40',
+            !r ? 'bg-ink/15' : r[who] > 0 ? (who === 'you' ? 'bg-volt' : 'bg-blaze') : 'bg-ink/40',
           )}
         />
       );
     });
 
   return (
-    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-line/10 bg-black/40 px-4 py-4 sm:px-8">
+    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-line/10 bg-bg/60 px-4 py-4 sm:px-8">
       <div className="flex items-center gap-3">
         <Avatar name="You" className="hidden size-12 text-xl sm:inline-flex" />
         <div>
@@ -426,7 +420,7 @@ function Scoreboard({
                   r="15.5"
                   fill="none"
                   strokeWidth="3"
-                  className="stroke-white/10"
+                  className="stroke-ink/10"
                 />
                 <circle
                   cx="18"
@@ -534,7 +528,7 @@ function Result({
         ].map((s) => (
           <div
             key={s.label}
-            className="flex flex-col-reverse rounded-xl border border-line/10 bg-black/30 p-4"
+            className="flex flex-col-reverse rounded-xl border border-line/10 bg-bg/50 p-4"
           >
             <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{s.label}</dt>
             <dd className="display text-4xl">{s.value}</dd>

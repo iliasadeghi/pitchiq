@@ -6,6 +6,7 @@ import { Navbar } from './components/layout/Navbar';
 import { SkipLink } from './components/layout/SkipLink';
 import { Hero } from './components/sections/Hero';
 import { StatsBar } from './components/sections/StatsBar';
+import { useTheme } from './hooks/useTheme';
 
 // Below-the-fold sections load in their own chunks.
 const Modes = lazy(() => import('./components/sections/Modes'));
@@ -17,11 +18,13 @@ const Faq = lazy(() => import('./components/sections/Faq'));
 const FinalCta = lazy(() => import('./components/sections/FinalCta'));
 
 export default function App() {
+  const { theme, toggle } = useTheme();
+
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation} strict>
         <SkipLink />
-        <Navbar />
+        <Navbar theme={theme} onToggleTheme={toggle} />
         <main id="main">
           <Hero />
           <StatsBar />

@@ -25,13 +25,13 @@ export function Toggle({ checked, onChange, label, className }: ToggleProps) {
         aria-hidden="true"
         className={cn(
           'relative h-7 w-12 shrink-0 rounded-full border transition-colors',
-          checked ? 'border-volt bg-volt' : 'border-line/25 bg-white/10',
+          checked ? 'border-volt bg-volt' : 'border-line/25 bg-ink/10',
         )}
       >
         <span
           className={cn(
             'absolute top-1/2 size-5 -translate-y-1/2 rounded-full shadow transition-all duration-200',
-            checked ? 'left-[calc(100%-1.4rem)] bg-volt-ink' : 'left-1 bg-white',
+            checked ? 'left-[calc(100%-1.4rem)] bg-volt-ink' : 'left-1 bg-ink',
           )}
         />
       </span>

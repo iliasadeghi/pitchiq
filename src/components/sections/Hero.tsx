@@ -26,7 +26,7 @@ export function Hero() {
 
       <Container className="grid items-center gap-16 lg:grid-cols-[1.15fr_1fr]">
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line/15 bg-black/40 px-4 py-2 text-sm font-semibold backdrop-blur">
+          <p className="inline-flex items-center gap-2 rounded-full border border-line/15 bg-bg/60 px-4 py-2 text-sm font-semibold backdrop-blur">
             <span aria-hidden="true" className="size-2.5 animate-pulse-dot rounded-full bg-blaze" />
             {site.livePlayers.toLocaleString('en-US')} fans duelling right now
           </p>

@@ -9,7 +9,7 @@ export default function FinalCta() {
     <section id="waitlist" aria-labelledby="waitlist-title" className="py-20 sm:py-28">
       <Container>
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-3xl border border-line/10 px-6 py-16 text-center sm:px-12 sm:py-24">
+          <div className="dark-zone relative isolate overflow-hidden rounded-3xl border border-line/10 px-6 py-16 text-center sm:px-12 sm:py-24">
             <div aria-hidden="true" className="absolute inset-0 -z-10">
               <Photo
                 photo="fansStand"

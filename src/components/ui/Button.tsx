@@ -10,8 +10,8 @@ const base =
 const variants: Record<Variant, string> = {
   primary: 'bg-volt text-volt-ink shadow-volt hover:-translate-y-0.5 hover:brightness-110',
   secondary:
-    'border border-line/25 bg-white/5 text-ink backdrop-blur hover:border-volt hover:text-volt',
-  ghost: 'text-ink hover:bg-white/10',
+    'border border-line/25 bg-ink/5 text-ink backdrop-blur hover:border-volt hover:text-volt',
+  ghost: 'text-ink hover:bg-ink/10',
 };
 
 const sizes: Record<Size, string> = {

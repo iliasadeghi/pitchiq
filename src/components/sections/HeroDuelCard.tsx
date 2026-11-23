@@ -31,7 +31,7 @@ export function HeroDuelCard() {
                 r="15.5"
                 fill="none"
                 strokeWidth="3"
-                className="stroke-white/10"
+                className="stroke-ink/10"
               />
               <circle
                 cx="18"
@@ -72,7 +72,7 @@ export function HeroDuelCard() {
                 className={
                   o === 'Andrés Iniesta'
                     ? 'flex items-center justify-between rounded-lg bg-volt px-3 py-2.5 font-semibold text-volt-ink'
-                    : 'rounded-lg border border-line/10 bg-white/5 px-3 py-2.5 text-muted'
+                    : 'rounded-lg border border-line/10 bg-ink/5 px-3 py-2.5 text-muted'
                 }
               >
                 {o}
@@ -90,7 +90,7 @@ export function HeroDuelCard() {
       <div className="absolute -left-4 top-24 animate-float rounded-xl bg-gold px-3 py-2 font-display text-xl font-black italic text-bg shadow-card sm:-left-10">
         +146 XP
       </div>
-      <div className="absolute -right-3 bottom-16 flex animate-float items-center gap-1.5 rounded-xl bg-blaze px-3 py-2 font-display text-lg font-extrabold uppercase italic text-white shadow-card [animation-delay:-3s] sm:-right-8">
+      <div className="absolute -right-3 bottom-16 flex animate-float items-center gap-1.5 rounded-xl bg-blaze px-3 py-2 font-display text-lg font-extrabold uppercase italic text-bg shadow-card [animation-delay:-3s] sm:-right-8">
         <Flame className="size-5" /> 3 win streak
       </div>
     </div>
