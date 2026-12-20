@@ -34,7 +34,7 @@ export function WaitlistForm() {
     return (
       <div
         role="status"
-        className="mx-auto flex max-w-md items-start gap-3 rounded-2xl border border-volt/40 bg-black/40 p-5 text-left"
+        className="mx-auto flex max-w-md items-start gap-3 rounded-tile bg-white/10 p-5 text-left shadow-ring"
       >
         <CircleCheck className="mt-0.5 size-6 shrink-0 text-volt" aria-hidden="true" />
         <div>
@@ -72,7 +72,7 @@ export function WaitlistForm() {
             if (fieldError) setFieldError(validateEmail(e.target.value));
             if (status === 'error') setStatus('idle');
           }}
-          className="min-h-14 w-full rounded-lg border border-white/25 bg-black/40 px-4 text-white placeholder:text-white/60 disabled:opacity-60"
+          className="min-h-12 w-full rounded-full border border-white/25 bg-black/30 px-5 text-white placeholder:text-white/60 disabled:opacity-60"
         />
         <Button type="submit" size="lg" disabled={loading} aria-busy={loading} className="shrink-0">
           {loading ? (

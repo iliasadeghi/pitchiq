@@ -41,12 +41,10 @@ export default function Ranks() {
       subtitle="Your rating decides your division. Win duels to climb, and collect badges for the feats that matter."
     >
       <Reveal>
-        <div className="rounded-2xl border border-line/10 bg-surface p-5 shadow-card sm:p-8">
+        <div className="rounded-panel border border-line/10 bg-surface p-5 shadow-card sm:p-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-muted">
-                Your division
-              </p>
+              <p className="text-sm font-semibold text-muted">Your division</p>
               <p className="display text-5xl text-volt">{current.name}</p>
             </div>
             <p className="text-right text-sm text-muted">
@@ -65,7 +63,7 @@ export default function Ranks() {
               const fill = i < currentIndex ? 1 : i === currentIndex ? progress : 0;
               return (
                 <li key={d.id}>
-                  <div className="relative h-3 -skew-x-12 overflow-hidden rounded-sm bg-ink/10 sm:h-4">
+                  <div className="relative h-3 overflow-hidden rounded-sm bg-ink/10 sm:h-4">
                     <div
                       className={cn(
                         'absolute inset-y-0 left-0',
@@ -76,7 +74,7 @@ export default function Ranks() {
                   </div>
                   <p
                     className={cn(
-                      'mt-2 font-display text-sm font-bold uppercase leading-tight tracking-wide sm:text-lg',
+                      'mt-2 text-sm font-bold leading-tight sm:text-lg',
                       i === currentIndex ? 'text-ink' : 'text-muted',
                     )}
                   >
@@ -100,7 +98,7 @@ export default function Ranks() {
               <Reveal delay={i * 0.05} className="h-full">
                 <div
                   className={cn(
-                    'flex h-full flex-col items-center rounded-2xl border p-5 text-center transition',
+                    'flex h-full flex-col items-center rounded-panel border p-5 text-center transition',
                     a.unlocked
                       ? 'border-gold/40 bg-gradient-to-b from-gold/15 to-transparent hover:-translate-y-1'
                       : 'border-line/10 bg-ink/[0.03]',
@@ -108,7 +106,7 @@ export default function Ranks() {
                 >
                   <span
                     className={cn(
-                      'relative inline-flex size-16 rotate-45 items-center justify-center rounded-xl',
+                      'relative inline-flex size-16 rotate-45 items-center justify-center rounded-tile',
                       a.unlocked ? 'bg-gold text-bg shadow-card' : 'bg-ink/10 text-muted',
                     )}
                   >

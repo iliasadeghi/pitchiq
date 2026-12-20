@@ -15,30 +15,41 @@ interface SectionProps {
   className?: string;
 }
 
-/** Page section with a broadcast-style heading block; the id doubles as the anchor target. */
+/**
+ * Page section: a bold heading row, then the content. The id doubles as the anchor target.
+ * Content usually sits in a rounded white panel (see `Panel`).
+ */
 export function Section({ id, kicker, title, subtitle, aside, children, className }: SectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn('relative py-20 sm:py-28', className)}
+      className={cn('relative py-12 sm:py-16', className)}
     >
       <Container>
-        <Reveal className="mb-10 flex flex-col gap-6 sm:mb-14 lg:flex-row lg:items-end lg:justify-between">
+        <Reveal className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-3xl">
-            <p className="mb-3 flex items-center gap-3 font-display text-base font-bold uppercase tracking-[0.2em] text-volt">
-              <span aria-hidden="true" className="h-1 w-8 -skew-x-12 bg-volt" />
-              {kicker}
-            </p>
-            <h2 id={`${id}-title`} className="display text-5xl sm:text-6xl lg:text-7xl">
+            <p className="mb-2 text-sm font-semibold text-volt">{kicker}</p>
+            <h2 id={`${id}-title`} className="text-3xl sm:text-4xl">
               {title}
             </h2>
-            {subtitle && <p className="mt-5 max-w-2xl text-lg text-muted">{subtitle}</p>}
+            {subtitle && (
+              <p className="mt-3 max-w-2xl text-base text-muted sm:text-lg">{subtitle}</p>
+            )}
           </div>
           {aside}
         </Reveal>
         {children}
       </Container>
     </section>
+  );
+}
+
+/** Rounded white panel that holds a section's content. */
+export function Panel({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn('rounded-panel bg-surface p-4 shadow-ring sm:p-6', className)}>
+      {children}
+    </div>
   );
 }

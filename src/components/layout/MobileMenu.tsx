@@ -1,5 +1,5 @@
 import { AnimatePresence, m } from 'framer-motion';
-import { X, Zap } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { site } from '../../config/site';
 import { cn } from '../../lib/cn';
@@ -38,7 +38,7 @@ export function MobileMenu({ open, active, onClose }: MobileMenuProps) {
         <div className="fixed inset-0 z-[60] lg:hidden">
           <m.div
             aria-hidden="true"
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/60"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -49,10 +49,10 @@ export function MobileMenu({ open, active, onClose }: MobileMenuProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="stripes absolute right-0 top-0 flex h-full w-[min(22rem,88vw)] flex-col border-l border-line/10 bg-surface p-5"
-            initial={{ x: '100%' }}
+            className="absolute left-0 top-0 flex h-full w-[min(22rem,88vw)] flex-col rounded-r-panel bg-surface p-5 shadow-card"
+            initial={{ x: '-100%' }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
+            exit={{ x: '-100%' }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center justify-between">
@@ -62,27 +62,24 @@ export function MobileMenu({ open, active, onClose }: MobileMenuProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="inline-flex size-11 items-center justify-center rounded-lg border border-line/20"
+                className="inline-flex size-11 items-center justify-center rounded-full bg-bg"
               >
                 <X className="size-5" aria-hidden="true" />
               </button>
             </div>
             <nav aria-label="Mobile" className="mt-10 flex-1">
               <ul className="flex flex-col gap-1">
-                {site.nav.map((item, i) => (
+                {site.nav.map((item) => (
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
                       onClick={onClose}
                       aria-current={active === item.id ? 'location' : undefined}
                       className={cn(
-                        'display flex min-h-14 items-center gap-4 rounded-lg px-3 text-4xl hover:bg-ink/5',
-                        active === item.id && 'text-volt',
+                        'flex min-h-12 items-center rounded-full px-4 text-xl font-semibold hover:bg-bg',
+                        active === item.id && 'bg-bg text-volt',
                       )}
                     >
-                      <span aria-hidden="true" className="w-8 text-lg text-muted">
-                        0{i + 1}
-                      </span>
                       {item.label}
                     </a>
                   </li>
@@ -90,7 +87,6 @@ export function MobileMenu({ open, active, onClose }: MobileMenuProps) {
               </ul>
             </nav>
             <ButtonLink href="#play" onClick={onClose} size="lg" className="w-full">
-              <Zap className="size-5" aria-hidden="true" />
               {site.cta.nav}
             </ButtonLink>
           </m.div>

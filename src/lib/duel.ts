@@ -8,6 +8,13 @@ const RIVAL_ACCURACY = 0.65;
 
 export type Pick = Category | 'Mixed';
 
+/** Event a quiz card sends so the duel opens its lobby on that category. */
+export const DUEL_PICK_EVENT = 'pitchiq:duel-pick';
+
+export function requestDuel(pick: Pick): void {
+  window.dispatchEvent(new CustomEvent<Pick>(DUEL_PICK_EVENT, { detail: pick }));
+}
+
 export interface RivalMove {
   choice: number;
   /** Milliseconds after the question appears. */

@@ -53,13 +53,20 @@ export const rivals: readonly [Rival, ...Rival[]] = [
   { name: 'Nico.Enganche', country: 'ARG', rating: 1845 },
 ];
 
-/** Recent results for the live ticker (fictional). */
-export const tickerResults: readonly string[] = [
-  'Kofi_Nine (GHA) 640–520 Lena_Libero (GER) · Players',
-  'Amara10 (NGA) 710–690 Sami_Falso9 (MAR) · Legendary games',
-  'Weekly Cup: 64 fans in the draw · kick-off Saturday',
-  'Marta.Tiki (BRA) 580–600 Nico.Enganche (ARG) · Cups',
-  'Daily Kickoff: 48,210 fans played today',
-  'Yuki_Volley (JPN) 655–470 Luca.Regista (ITA) · Teams',
-  'TheGaffer88 extends win streak to 22',
+/** Headline chips under the navigation (fictional). */
+export interface Headline {
+  text: string;
+  icon: 'swords' | 'trophy' | 'flame' | 'calendar';
+  href: string;
+}
+
+export const headlines: readonly Headline[] = [
+  {
+    text: 'Kofi_Nine beats Lena_Libero 640–520 in a Players duel',
+    icon: 'swords',
+    href: '#leaderboard',
+  },
+  { text: 'Weekly Cup draw: 64 fans, kick-off Saturday', icon: 'trophy', href: '#cup' },
+  { text: 'TheGaffer88 extends win streak to 22', icon: 'flame', href: '#leaderboard' },
+  { text: 'Daily Kickoff: 48,210 fans played today', icon: 'calendar', href: '#quizzes' },
 ];

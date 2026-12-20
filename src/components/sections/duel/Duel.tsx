@@ -6,6 +6,7 @@ import type { Question } from '../../../data/questions';
 import { cn } from '../../../lib/cn';
 import {
   buildDeck,
+  DUEL_PICK_EVENT,
   planRivalMove,
   points,
   ROUNDS,
@@ -54,6 +55,21 @@ export default function Duel() {
   const yourScore = sum(results, 'you');
   const rivalScore = sum(results, 'rival');
   const last = results[results.length - 1];
+
+  // A quiz card picked a category: open the lobby on it and hand focus to "Find opponent".
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      setPick((e as CustomEvent<Pick>).detail);
+      setPhase('lobby');
+      window.requestAnimationFrame(() =>
+        document
+          .querySelector<HTMLButtonElement>('#play [data-find-opponent]')
+          ?.focus({ preventScroll: true }),
+      );
+    };
+    window.addEventListener(DUEL_PICK_EVENT, onPick);
+    return () => window.removeEventListener(DUEL_PICK_EVENT, onPick);
+  }, []);
 
   const start = () => {
     setDeck(buildDeck(pick));
@@ -148,15 +164,11 @@ export default function Duel() {
   return (
     <Section
       id="play"
-      kicker="Play now"
-      title={
-        <>
-          Duel a <span className="text-blaze">rival.</span>
-        </>
-      }
+      kicker="Duel"
+      title="Duel a rival"
       subtitle="Same questions, same clock. Right answers score 100, and the faster you are the bigger the bonus. This demo matches you with a simulated rival."
     >
-      <div className="glass stripes relative mx-auto min-h-[36rem] max-w-5xl overflow-hidden rounded-3xl">
+      <div className="glass relative mx-auto min-h-[36rem] max-w-5xl overflow-hidden rounded-panel">
         {inMatch && (
           <Scoreboard
             rival={rival}
@@ -206,17 +218,13 @@ export default function Duel() {
                 />
               </m.div>
             </div>
-            <p className="font-display text-xl font-bold uppercase tracking-widest text-muted">
-              Opponent found · {pick} · kick-off…
-            </p>
+            <p className="text-xl font-bold text-muted">Opponent found · {pick} · kick-off…</p>
           </div>
         )}
 
         {(phase === 'question' || phase === 'reveal') && question && (
           <div className="p-5 sm:p-8">
-            <p className="font-display text-base font-bold uppercase tracking-widest text-gold">
-              {question.category}
-            </p>
+            <p className="text-base font-bold text-gold">{question.category}</p>
             <h3
               ref={questionRef}
               tabIndex={-1}
@@ -238,7 +246,7 @@ export default function Duel() {
                       onClick={() => answer(i)}
                       disabled={revealed}
                       className={cn(
-                        'flex min-h-16 w-full items-center gap-4 rounded-xl border-2 px-4 py-3 text-left text-lg font-semibold transition disabled:cursor-default',
+                        'flex min-h-16 w-full items-center gap-4 rounded-tile border-2 px-4 py-3 text-left text-lg font-semibold transition disabled:cursor-default',
                         !revealed &&
                           'border-line/15 bg-ink/5 hover:-translate-y-0.5 hover:border-volt hover:bg-volt/10',
                         revealed && isAnswer && 'border-volt bg-volt/15',
@@ -278,7 +286,7 @@ export default function Duel() {
                 </p>
               )}
               {phase === 'reveal' && last && (
-                <div className="flex flex-col gap-4 rounded-xl border border-line/10 bg-bg/50 p-4 sm:flex-row sm:items-center">
+                <div className="flex flex-col gap-4 rounded-tile border border-line/10 bg-bg/50 p-4 sm:flex-row sm:items-center">
                   <div className="flex-1">
                     <p className="display text-2xl">
                       {last.yourChoice === null
@@ -322,7 +330,7 @@ function Tag({ tone, children }: { tone: 'volt' | 'blaze'; children: string }) {
   return (
     <span
       className={cn(
-        'rounded-md px-2 py-0.5 font-display text-sm font-extrabold uppercase italic',
+        'rounded-full px-2 py-0.5 text-sm font-bold',
         tone === 'volt' ? 'bg-volt text-volt-ink' : 'bg-blaze text-bg',
       )}
     >
@@ -386,7 +394,7 @@ function Scoreboard({
         <span
           key={i}
           className={cn(
-            'h-1.5 w-5 -skew-x-12 rounded-sm',
+            'h-1.5 w-5 rounded-sm',
             !r ? 'bg-ink/15' : r[who] > 0 ? (who === 'you' ? 'bg-volt' : 'bg-blaze') : 'bg-ink/40',
           )}
         />
@@ -398,7 +406,7 @@ function Scoreboard({
       <div className="flex items-center gap-3">
         <Avatar name="You" className="hidden size-12 text-xl sm:inline-flex" />
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted">You</p>
+          <p className="text-xs font-semibold text-muted">You</p>
           <p className="display text-4xl tabular-nums text-volt sm:text-5xl">{yourScore}</p>
           <div aria-hidden="true" className="mt-1 flex gap-1">
             {dots('you')}
@@ -407,7 +415,7 @@ function Scoreboard({
       </div>
 
       <div className="flex flex-col items-center">
-        <p className="font-display text-sm font-bold uppercase tracking-widest text-muted">
+        <p className="text-sm font-bold text-muted">
           {phase === 'result' ? 'Full-time' : `Round ${round + 1} / ${ROUNDS}`}
         </p>
         {phase !== 'result' && (
@@ -456,7 +464,7 @@ function Scoreboard({
 
       <div className="flex items-center justify-end gap-3 text-right">
         <div>
-          <p className="truncate text-xs font-semibold uppercase tracking-wider text-muted">
+          <p className="truncate text-xs font-semibold text-muted">
             {rival.name} · {rival.country}
           </p>
           <p className="display text-4xl tabular-nums text-blaze sm:text-5xl">{rivalScore}</p>
@@ -528,9 +536,9 @@ function Result({
         ].map((s) => (
           <div
             key={s.label}
-            className="flex flex-col-reverse rounded-xl border border-line/10 bg-bg/50 p-4"
+            className="flex flex-col-reverse rounded-tile border border-line/10 bg-bg/50 p-4"
           >
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{s.label}</dt>
+            <dt className="text-xs font-semibold text-muted">{s.label}</dt>
             <dd className="display text-4xl">{s.value}</dd>
           </div>
         ))}

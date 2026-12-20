@@ -1,9 +1,4 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource/barlow-condensed/600.css';
-@import '@fontsource/barlow-condensed/700.css';
-@import '@fontsource/barlow-condensed/800.css';
-@import '@fontsource/barlow-condensed/800-italic.css';
-@import '@fontsource/barlow-condensed/900-italic.css';
+@import '@fontsource-variable/outfit';
 
 @tailwind base;
 @tailwind components;
@@ -11,40 +6,46 @@
 
 /*
  * Design tokens: space-separated RGB so Tailwind opacity modifiers work.
- * :root is the light "day match" palette; .dark is the matchday-at-night palette.
- * .dark-zone keeps photo-backed areas dark in both themes so text over photos stays readable.
- * Every text/fill pair below meets WCAG AA (4.5:1) in both palettes.
+ * Layout system follows a sports-media quiz hub: light page, white cards with ring shadows,
+ * pill buttons, no blur, 4px grid. :root is light (the default), .dark is the night palette.
+ * --pitch is PitchIQ's own deep brand colour for the hero band and footer in both themes.
+ * .dark-zone keeps photo-backed and --pitch areas on the dark palette so text stays readable.
+ * Every text/fill pair below meets WCAG AA (4.5:1).
  */
 :root {
-  --bg: 244 246 241;
+  --bg: 243 244 247;
   --surface: 255 255 255;
-  --raised: 232 236 228;
-  --ink: 12 16 22;
-  --muted: 82 92 108;
-  --line: 12 16 22;
-  --volt: 56 112 0; /* "you" / primary action */
+  --raised: 234 236 241;
+  --ink: 16 19 26;
+  --muted: 84 90 106;
+  --line: 16 19 26;
+  --volt: 47 104 0; /* "you" / primary action */
   --volt-ink: 255 255 255;
   --blaze: 196 45 16; /* rival / live */
   --gold: 150 90 0; /* ranks, trophies */
   --sky: 3 105 161;
-  --card-shadow: 0 18px 40px -20px rgb(12 16 22 / 0.25);
+  --pitch: 7 46 36;
+  --pitch-light: 13 72 55;
+  --ring: 0 0 0 1px rgb(16 19 26 / 0.1);
+  --lift: 0 0 0 1px rgb(16 19 26 / 0.08), 0 8px 24px -8px rgb(16 19 26 / 0.18);
   color-scheme: light;
 }
 
 .dark,
 .dark-zone {
-  --bg: 7 9 14;
-  --surface: 16 20 30;
-  --raised: 26 31 45;
+  --bg: 8 11 15;
+  --surface: 18 22 30;
+  --raised: 28 33 44;
   --ink: 245 247 250;
-  --muted: 160 169 187;
+  --muted: 163 171 188;
   --line: 255 255 255;
   --volt: 198 255 0;
   --volt-ink: 10 12 4;
   --blaze: 255 84 51;
   --gold: 255 196 0;
   --sky: 86 196 255;
-  --card-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.8);
+  --ring: 0 0 0 1px rgb(255 255 255 / 0.1);
+  --lift: 0 0 0 1px rgb(255 255 255 / 0.14), 0 8px 24px -8px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
 .dark-zone {
@@ -67,7 +68,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 7rem; /* clears ticker + sticky navbar for anchor jumps */
+    scroll-padding-top: 6rem; /* clears the sticky navbar for anchor jumps */
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -81,7 +82,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-extrabold uppercase leading-[0.95];
+    @apply font-bold leading-tight tracking-tight;
   }
   :focus-visible {
     @apply outline-none ring-2 ring-volt ring-offset-2 ring-offset-bg;
@@ -89,24 +90,37 @@
 }
 
 @layer components {
+  /* Solid card: surface with a hairline ring (no blur). */
   .glass {
-    @apply border border-line/10 bg-surface/70 shadow-card backdrop-blur-xl;
+    @apply bg-surface shadow-ring;
   }
-  /* Heavy slanted condensed type used for big sporty headlines and numbers. */
+  /* Bold display type for big numbers and titles. */
   .display {
-    @apply font-display font-black uppercase italic tracking-tight;
+    @apply font-bold tracking-tight;
   }
-  /* Diagonal broadcast-style stripes. */
-  .stripes {
-    background-image: repeating-linear-gradient(
-      -55deg,
-      rgb(var(--line) / 0.05) 0 2px,
-      transparent 2px 14px
-    );
+  /* Angled planes on the deep brand band (hero, cup, footer). */
+  .diagonals {
+    background-image:
+      linear-gradient(
+        115deg,
+        transparent 52%,
+        rgb(var(--pitch-light) / 0.55) 52% 66%,
+        transparent 66%
+      ),
+      linear-gradient(
+        115deg,
+        transparent 72%,
+        rgb(var(--pitch-light) / 0.8) 72% 84%,
+        transparent 84%
+      ),
+      linear-gradient(115deg, transparent 88%, rgb(var(--pitch-light) / 0.45) 88%);
   }
-  .text-outline {
-    -webkit-text-stroke: 1.5px rgb(var(--ink) / 0.5);
-    color: transparent;
+  /* Pill with a two-colour gradient outline, for the "join" call to action. */
+  .ring-gradient {
+    border: 2px solid transparent;
+    background:
+      linear-gradient(rgb(var(--surface)), rgb(var(--surface))) padding-box,
+      linear-gradient(90deg, rgb(var(--volt)), rgb(var(--sky))) border-box;
   }
 }
 

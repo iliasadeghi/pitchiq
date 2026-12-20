@@ -13,7 +13,8 @@ const socialIcons = {
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line/10 bg-surface/60 pt-16">
+    <footer className="dark-zone relative isolate overflow-hidden rounded-t-panel bg-pitch pt-14">
+      <div aria-hidden="true" className="diagonals absolute inset-0 -z-10" />
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
@@ -29,7 +30,7 @@ export function Footer() {
                     <a
                       href="#top"
                       aria-label={`${name} (placeholder)`}
-                      className="inline-flex size-11 items-center justify-center rounded-lg border border-line/15 transition hover:border-volt hover:text-volt"
+                      className="inline-flex size-11 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 hover:text-volt"
                     >
                       <Icon className="size-5" aria-hidden="true" />
                     </a>
@@ -41,9 +42,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {site.footer.map((col) => (
               <nav key={col.title} aria-label={col.title}>
-                <h2 className="font-display text-lg font-bold uppercase tracking-widest text-volt">
-                  {col.title}
-                </h2>
+                <h2 className="text-base font-semibold text-volt">{col.title}</h2>
                 <ul className="mt-3">
                   {col.links.map((link) => (
                     <li key={link}>
@@ -75,12 +74,6 @@ export function Footer() {
           </p>
         </div>
       </Container>
-      <p
-        aria-hidden="true"
-        className="display text-outline pointer-events-none -mb-6 select-none whitespace-nowrap text-center text-[22vw] leading-none opacity-40"
-      >
-        {site.name}
-      </p>
     </footer>
   );
 }

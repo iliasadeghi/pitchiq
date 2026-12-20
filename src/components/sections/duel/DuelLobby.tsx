@@ -29,7 +29,7 @@ interface DuelLobbyProps {
 export function DuelLobby({ pick, onPick, relaxed, onRelaxed, onStart }: DuelLobbyProps) {
   return (
     <div className="p-5 sm:p-8">
-      <h3 className="display text-3xl sm:text-4xl">Pick your category</h3>
+      <h3 className="text-2xl">Pick your category</h3>
       <p className="mt-2 text-muted">
         {categories.length} categories plus a mixed bag. Five questions per duel.
       </p>
@@ -48,7 +48,7 @@ export function DuelLobby({ pick, onPick, relaxed, onRelaxed, onStart }: DuelLob
               aria-pressed={selected}
               onClick={() => onPick(p)}
               className={cn(
-                'dark-zone group relative isolate flex h-32 flex-col justify-end overflow-hidden rounded-xl border-2 p-3 text-left transition first:col-span-2 sm:first:col-span-1',
+                'dark-zone group relative isolate flex h-32 flex-col justify-end overflow-hidden rounded-tile border-2 p-3 text-left transition first:col-span-2 sm:first:col-span-1',
                 selected ? 'border-volt shadow-volt' : 'border-transparent hover:border-line/40',
               )}
             >
@@ -80,7 +80,7 @@ export function DuelLobby({ pick, onPick, relaxed, onRelaxed, onStart }: DuelLob
             Timed duels give 15 seconds a question and a speed bonus. Press 1–4 to answer.
           </p>
         </div>
-        <Button size="lg" onClick={onStart}>
+        <Button size="lg" onClick={onStart} data-find-opponent>
           <Search className="size-5" aria-hidden="true" /> Find opponent
         </Button>
       </div>

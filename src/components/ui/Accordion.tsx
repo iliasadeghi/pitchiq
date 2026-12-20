@@ -40,14 +40,14 @@ export function Accordion({ items }: { items: readonly AccordionEntry[] }) {
   };
 
   return (
-    <div className="glass divide-y divide-line/10 rounded-2xl">
+    <div className="glass divide-y divide-line/10 rounded-panel">
       {items.map((item, i) => {
         const isOpen = openId === item.id;
         const buttonId = `${baseId}-btn-${item.id}`;
         const panelId = `${baseId}-panel-${item.id}`;
         return (
           <div key={item.id}>
-            <h3 className="text-xl tracking-wide">
+            <h3 className="text-xl">
               <button
                 ref={(el) => {
                   buttons.current[i] = el;
@@ -58,7 +58,7 @@ export function Accordion({ items }: { items: readonly AccordionEntry[] }) {
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? null : item.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
-                className="flex min-h-14 w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left leading-tight hover:text-volt sm:px-6"
+                className="flex min-h-14 w-full items-center justify-between gap-4 rounded-panel px-5 py-4 text-left leading-tight hover:text-volt sm:px-6"
               >
                 <span>{item.title}</span>
                 <ChevronDown

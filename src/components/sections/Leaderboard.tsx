@@ -22,7 +22,7 @@ function Row({ player, rank, isYou }: { player: Player; rank: number; isYou?: bo
       </td>
       <td className="py-3">
         <div className="flex items-center gap-3">
-          <Avatar name={player.name} />
+          <Avatar name={player.name} className="hidden size-10 text-lg sm:inline-flex" />
           <div className="min-w-0">
             <p className={cn('truncate font-semibold', isYou && 'text-volt')}>{player.name}</p>
             <p className="text-xs text-muted">{player.country}</p>
@@ -40,7 +40,7 @@ function Row({ player, rank, isYou }: { player: Player; rank: number; isYou?: bo
       </td>
       <td className="py-3 pr-4 text-right sm:pr-6">
         {player.streak > 0 ? (
-          <span className="inline-flex items-center gap-1 font-display text-xl font-bold text-blaze">
+          <span className="inline-flex items-center gap-1 text-xl font-bold text-blaze">
             <Flame className="size-4" aria-hidden="true" />
             {player.streak}
           </span>
@@ -82,7 +82,7 @@ export default function Leaderboard() {
       subtitle="Every duel moves the table. Climb the global rankings, top this week's chart, or just beat your mates."
     >
       <Reveal>
-        <div className="overflow-hidden rounded-2xl border border-line/10 bg-surface shadow-card">
+        <div className="overflow-hidden rounded-panel border border-line/10 bg-surface shadow-card">
           <div
             role="tablist"
             aria-label="Leaderboard"
@@ -103,7 +103,7 @@ export default function Leaderboard() {
                 onClick={() => setBoard(b)}
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className={cn(
-                  'min-h-11 flex-1 rounded-lg px-4 font-display text-lg font-bold uppercase tracking-wide transition sm:flex-none',
+                  'min-h-11 flex-1 rounded-full px-4 text-lg font-bold transition sm:flex-none',
                   board === b ? 'bg-volt text-volt-ink' : 'text-muted hover:text-ink',
                 )}
               >
@@ -120,7 +120,7 @@ export default function Leaderboard() {
           >
             <table className="w-full text-left text-sm">
               <caption className="sr-only">{board} leaderboard (fictional players)</caption>
-              <thead className="font-display text-sm uppercase tracking-widest text-muted">
+              <thead className="text-sm text-muted">
                 <tr>
                   <th scope="col" className="py-3 pl-4 font-bold sm:pl-6">
                     #

@@ -1,22 +1,23 @@
 import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes } from 'react';
 import { cn } from '../../lib/cn';
 
-type Variant = 'primary' | 'secondary' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'join';
 type Size = 'md' | 'lg';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-lg font-display font-extrabold uppercase italic tracking-wide transition duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50';
+  'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-volt text-volt-ink shadow-volt hover:-translate-y-0.5 hover:brightness-110',
-  secondary:
-    'border border-line/25 bg-ink/5 text-ink backdrop-blur hover:border-volt hover:text-volt',
+  primary: 'bg-volt text-volt-ink hover:brightness-110',
+  secondary: 'bg-surface text-ink shadow-ring hover:shadow-volt',
   ghost: 'text-ink hover:bg-ink/10',
+  // Gradient-outlined pill for "join" calls to action.
+  join: 'ring-gradient text-ink hover:brightness-95',
 };
 
 const sizes: Record<Size, string> = {
-  md: 'min-h-11 px-5 text-base',
-  lg: 'min-h-14 px-8 text-xl',
+  md: 'min-h-11 px-5 text-sm',
+  lg: 'min-h-12 px-7 text-base',
 };
 
 interface StyleProps {

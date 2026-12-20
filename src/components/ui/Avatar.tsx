@@ -13,7 +13,7 @@ export function Avatar({ name, className }: { name: string; className?: string }
     <span
       aria-hidden="true"
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-lg font-display font-extrabold italic',
+        'inline-flex shrink-0 items-center justify-center rounded-full font-bold',
         palette[hash % palette.length],
         className ?? 'size-10 text-lg',
       )}

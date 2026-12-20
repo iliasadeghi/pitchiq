@@ -15,7 +15,7 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
         onToggle({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
       }}
       aria-label={`Switch to ${next} mode`}
-      className="inline-flex size-11 items-center justify-center rounded-lg border border-line/20 transition hover:border-volt hover:text-volt active:scale-95"
+      className="inline-flex size-11 items-center justify-center rounded-full bg-bg transition hover:text-volt active:scale-95"
     >
       {theme === 'dark' ? (
         <Sun className="size-5" aria-hidden="true" />

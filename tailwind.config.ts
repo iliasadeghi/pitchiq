@@ -20,32 +20,32 @@ export default {
         blaze: token('blaze'),
         gold: token('gold'),
         sky: token('sky'),
+        pitch: token('pitch'),
+        'pitch-light': token('pitch-light'),
       },
       fontFamily: {
-        display: ['"Barlow Condensed"', 'Impact', 'system-ui', 'sans-serif'],
-        sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Outfit Variable"', 'system-ui', 'sans-serif'],
+        sans: ['"Outfit Variable"', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        // Rounded panel radius from the quiz-hub system (2rem panels, 1.2rem tiles).
+        panel: '2rem',
+        tile: '1.2rem',
       },
       boxShadow: {
-        volt: '0 0 0 1px rgb(var(--volt) / 0.4), 0 12px 40px -12px rgb(var(--volt) / 0.55)',
-        blaze: '0 0 0 1px rgb(var(--blaze) / 0.4), 0 12px 40px -12px rgb(var(--blaze) / 0.55)',
-        card: 'var(--card-shadow)',
+        ring: 'var(--ring)',
+        card: 'var(--lift)',
+        volt: '0 0 0 2px rgb(var(--volt) / 0.6)',
+        blaze: '0 0 0 2px rgb(var(--blaze) / 0.6)',
       },
       keyframes: {
-        marquee: { to: { transform: 'translateX(-50%)' } },
         pulseDot: {
           '0%': { boxShadow: '0 0 0 0 rgb(var(--blaze) / 0.7)' },
           '100%': { boxShadow: '0 0 0 10px rgb(var(--blaze) / 0)' },
         },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-8px)' },
-        },
-        sweep: { to: { strokeDashoffset: '0' } },
       },
       animation: {
-        marquee: 'marquee 40s linear infinite',
         'pulse-dot': 'pulseDot 1.4s ease-out infinite',
-        float: 'float 6s ease-in-out infinite',
       },
     },
   },
