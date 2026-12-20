@@ -8,7 +8,7 @@ export default function FinalCta() {
     <section id="waitlist" aria-labelledby="waitlist-title" className="py-12 sm:py-16">
       <Container>
         <Reveal>
-          <div className="dark-zone relative isolate overflow-hidden rounded-panel bg-pitch px-6 py-14 text-center sm:px-12 sm:py-20">
+          <div className="relative isolate overflow-hidden rounded-panel bg-pitch px-6 py-14 text-center sm:px-12 sm:py-20">
             <div aria-hidden="true" className="diagonals absolute inset-0 -z-10" />
             <h2 id="waitlist-title" className="mx-auto max-w-3xl text-4xl sm:text-6xl">
               Your rival is <span className="text-volt">waiting.</span>

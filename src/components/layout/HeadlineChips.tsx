@@ -23,7 +23,7 @@ export function HeadlineChips() {
                 href={h.href}
                 className="group flex min-h-11 items-center gap-3 rounded-tile bg-surface py-2 pl-2 pr-4 text-sm shadow-ring transition hover:shadow-card"
               >
-                <span className="inline-flex size-8 items-center justify-center rounded-full bg-pitch text-[#c6ff00]">
+                <span className="inline-flex size-8 items-center justify-center rounded-full bg-volt/15 text-volt">
                   <Icon className="size-4" aria-hidden="true" />
                 </span>
                 {h.text}

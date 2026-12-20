@@ -8,8 +8,9 @@
  * Design tokens: space-separated RGB so Tailwind opacity modifiers work.
  * Layout system follows a sports-media quiz hub: light page, white cards with ring shadows,
  * pill buttons, no blur, 4px grid. :root is light (the default), .dark is the night palette.
- * --pitch is PitchIQ's own deep brand colour for the hero band and footer in both themes.
- * .dark-zone keeps photo-backed and --pitch areas on the dark palette so text stays readable.
+ * --pitch is PitchIQ's brand band colour (hero, Weekly Cup, sign-up, footer): pale green in light,
+ * deep green in dark, so the whole page follows the theme toggle.
+ * .dark-zone keeps text that sits on photos on the dark palette so it stays readable.
  * Every text/fill pair below meets WCAG AA (4.5:1).
  */
 :root {
@@ -21,11 +22,11 @@
   --line: 16 19 26;
   --volt: 47 104 0; /* "you" / primary action */
   --volt-ink: 255 255 255;
-  --blaze: 196 45 16; /* rival / live */
-  --gold: 150 90 0; /* ranks, trophies */
+  --blaze: 184 42 14; /* rival / live */
+  --gold: 132 79 0; /* ranks, trophies */
   --sky: 3 105 161;
-  --pitch: 7 46 36;
-  --pitch-light: 13 72 55;
+  --pitch: 222 238 228;
+  --pitch-light: 208 230 216;
   --ring: 0 0 0 1px rgb(16 19 26 / 0.1);
   --lift: 0 0 0 1px rgb(16 19 26 / 0.08), 0 8px 24px -8px rgb(16 19 26 / 0.18);
   color-scheme: light;
@@ -44,6 +45,8 @@
   --blaze: 255 84 51;
   --gold: 255 196 0;
   --sky: 86 196 255;
+  --pitch: 7 46 36;
+  --pitch-light: 13 72 55;
   --ring: 0 0 0 1px rgb(255 255 255 / 0.1);
   --lift: 0 0 0 1px rgb(255 255 255 / 0.14), 0 8px 24px -8px rgb(0 0 0 / 0.6);
   color-scheme: dark;

@@ -13,7 +13,7 @@ const socialIcons = {
 
 export function Footer() {
   return (
-    <footer className="dark-zone relative isolate overflow-hidden rounded-t-panel bg-pitch pt-14">
+    <footer className="relative isolate overflow-hidden rounded-t-panel bg-pitch pt-14">
       <div aria-hidden="true" className="diagonals absolute inset-0 -z-10" />
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
@@ -30,7 +30,7 @@ export function Footer() {
                     <a
                       href="#top"
                       aria-label={`${name} (placeholder)`}
-                      className="inline-flex size-11 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 hover:text-volt"
+                      className="inline-flex size-11 items-center justify-center rounded-full bg-surface/60 transition hover:bg-surface hover:text-volt"
                     >
                       <Icon className="size-5" aria-hidden="true" />
                     </a>

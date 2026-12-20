@@ -34,12 +34,12 @@ export function WaitlistForm() {
     return (
       <div
         role="status"
-        className="mx-auto flex max-w-md items-start gap-3 rounded-tile bg-white/10 p-5 text-left shadow-ring"
+        className="mx-auto flex max-w-md items-start gap-3 rounded-tile bg-surface/60 p-5 text-left shadow-ring"
       >
         <CircleCheck className="mt-0.5 size-6 shrink-0 text-volt" aria-hidden="true" />
         <div>
           <p className="font-semibold">{message}</p>
-          <p className="mt-1 text-sm text-white/75">
+          <p className="mt-1 text-sm text-muted">
             We will email <strong>{email.trim()}</strong> when your spot opens.
           </p>
         </div>
@@ -72,7 +72,7 @@ export function WaitlistForm() {
             if (fieldError) setFieldError(validateEmail(e.target.value));
             if (status === 'error') setStatus('idle');
           }}
-          className="min-h-12 w-full rounded-full border border-white/25 bg-black/30 px-5 text-white placeholder:text-white/60 disabled:opacity-60"
+          className="min-h-12 w-full rounded-full border border-line/25 bg-surface px-5 text-ink placeholder:text-muted disabled:opacity-60"
         />
         <Button type="submit" size="lg" disabled={loading} aria-busy={loading} className="shrink-0">
           {loading ? (
@@ -98,7 +98,7 @@ export function WaitlistForm() {
           </p>
         )}
       </div>
-      <p className="mt-3 text-xs text-white/70">No spam. Demo only: nothing is sent or stored.</p>
+      <p className="mt-3 text-xs text-muted">No spam. Demo only: nothing is sent or stored.</p>
     </form>
   );
 }

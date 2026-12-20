@@ -23,7 +23,7 @@ function Counter({ stat }: { stat: Stat }) {
   const { ref, value } = useCountUp(stat.value);
   return (
     // dt must come first in the markup; flex-col-reverse shows the number above the label.
-    <div className="flex flex-col-reverse rounded-tile bg-white/5 p-4 shadow-ring">
+    <div className="flex flex-col-reverse rounded-tile bg-surface/50 p-4 shadow-ring">
       <dt className="text-sm text-muted">{stat.label}</dt>
       <dd className="text-3xl font-bold tabular-nums sm:text-4xl">
         <span ref={ref}>{value.toLocaleString('en-US')}</span>
@@ -33,13 +33,13 @@ function Counter({ stat }: { stat: Stat }) {
   );
 }
 
-/** Deep brand band with angled planes: title, actions and live numbers. Always dark. */
+/** Brand band with angled planes: title, actions and live numbers. Follows the theme. */
 export function Hero() {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="dark-zone relative isolate overflow-hidden bg-pitch"
+      className="relative isolate overflow-hidden bg-pitch"
     >
       <div aria-hidden="true" className="diagonals absolute inset-0 -z-10" />
       <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.3fr_1fr] lg:items-end">
@@ -48,7 +48,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
         >
-          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">
+          <p className="inline-flex items-center gap-2 rounded-full bg-surface/60 px-4 py-2 text-sm font-semibold">
             <span aria-hidden="true" className="size-2.5 animate-pulse-dot rounded-full bg-blaze" />
             {site.livePlayers.toLocaleString('en-US')} fans duelling right now
           </p>

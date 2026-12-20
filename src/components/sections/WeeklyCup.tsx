@@ -48,7 +48,7 @@ export default function WeeklyCup() {
     <section
       id="cup"
       aria-labelledby="cup-title"
-      className="dark-zone relative isolate my-8 overflow-hidden bg-pitch py-16 sm:py-20"
+      className="relative isolate my-8 overflow-hidden bg-pitch py-16 sm:py-20"
     >
       <div aria-hidden="true" className="diagonals absolute inset-0 -z-10" />
 
@@ -82,7 +82,7 @@ export default function WeeklyCup() {
             {units.map((u) => (
               <div
                 key={u.label}
-                className="w-[4.5rem] rounded-tile bg-white/5 py-3 text-center shadow-ring sm:w-20"
+                className="w-[4.5rem] rounded-tile bg-surface/50 py-3 text-center shadow-ring sm:w-20"
               >
                 <p className="display text-4xl tabular-nums sm:text-5xl">
                   {String(u.value).padStart(2, '0')}
@@ -97,7 +97,7 @@ export default function WeeklyCup() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="rounded-panel bg-white/5 p-4 shadow-ring sm:p-6">
+          <div className="rounded-panel bg-surface/50 p-4 shadow-ring sm:p-6">
             <div className="flex items-center justify-between">
               <h3 className="text-xl">Last week’s knockout</h3>
               {winner && (
